@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AquaShine | Reserva tu lavado</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">💧</span>
+      <span class="logo-text">AquaShine</span>
+    </div>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#reservar" class="btn-nav">Reservar</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tag">🚗 Lima, Perú</p>
+      <h1>Tu auto merece<br/><span class="highlight">brillar.</span></h1>
+      <p class="hero-sub">Reserva tu lavado profesional en minutos. Sin filas, sin esperas.</p>
+      <a href="#reservar" class="btn-cta">Reservar ahora</a>
+    </div>
+    <div class="hero-image">
+      <div class="car-card">
+        <div class="car-icon">🚙</div>
+        <div class="car-info">
+          <span class="car-status">En proceso...</span>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="servicios" id="servicios">
+    <h2>Nuestros servicios</h2>
+    <div class="cards">
+      <div class="card" onclick="elegirServicioCard('Lavado Exterior Básico', 25)">
+        <div class="card-icon">🧼</div>
+        <h3>Lavado Exterior Básico</h3>
+        <p>Agua a presión, jabón especial y secado con paño de microfibra.</p>
+        <span class="precio">S/ 25</span>
+      </div>
+      <div class="card featured" onclick="elegirServicioCard('Lavado Full (Exterior + Interior)', 55)">
+        <div class="badge">⭐ Popular</div>
+        <div class="card-icon">✨</div>
+        <h3>Lavado Full</h3>
+        <p>Exterior + interior, aspirado, limpieza de tablero y aromatizante.</p>
+        <span class="precio">S/ 55</span>
+      </div>
+      <div class="card" onclick="elegirServicioCard('Detailing Premium', 120)">
+        <div class="card-icon">💎</div>
+        <h3>Detailing Premium</h3>
+        <p>Pulido, encerado, limpieza profunda de tapicería y vidrios.</p>
+        <span class="precio">S/ 120</span>
+      </div>
+    </div>
+    <p class="cards-hint">👆 Haz clic en una tarjeta para seleccionarla, o elige directamente en el formulario.</p>
+  </section>
+
+  <!-- FORMULARIO DE RESERVA -->
+  <section class="reserva" id="reservar">
+    <div class="reserva-inner">
+      <div class="reserva-info">
+        <h2>Haz tu reserva</h2>
+        <p>Elige tu servicio, fecha y hora. Te confirmamos por WhatsApp.</p>
+        <ul class="beneficios">
+          <li>✅ Sin pago adelantado</li>
+          <li>✅ Confirmación inmediata</li>
+          <li>✅ Cancela hasta 2h antes</li>
+        </ul>
+        <div class="resumen" id="resumen" style="display:none;">
+          <h4>Resumen de reserva</h4>
+          <p id="resumen-servicio"></p>
+          <p id="resumen-fecha"></p>
+          <p id="resumen-precio"></p>
+        </div>
+      </div>
+      <div class="form-box">
+        <div class="step" id="step1">
+          <label>Nombre completo</label>
+          <input type="text" id="nombre" placeholder="Juan Pérez" />
+
+          <label>Teléfono (WhatsApp)</label>
+          <input type="tel" id="telefono" placeholder="+51 999 999 999" />
+
+          <label>Tipo de vehículo</label>
+          <select id="vehiculo">
+            <option value="">Selecciona...</option>
+            <option>Auto pequeño</option>
+            <option>Sedán / Hatchback</option>
+            <option>SUV / Camioneta</option>
+            <option>Pickup / Van</option>
+          </select>
+
+          <label>Servicio</label>
+          <select id="servicio-select" onchange="seleccionarServicioForm()">
+            <option value="">Selecciona un servicio...</option>
+            <option value="Lavado Exterior Básico|25">🧼 Lavado Exterior Básico — S/ 25</option>
+            <option value="Lavado Interior Completo|35">🪣 Lavado Interior Completo — S/ 35</option>
+            <option value="Lavado Full (Exterior + Interior)|55">✨ Lavado Full (Exterior + Interior) — S/ 55</option>
+            <option value="Lavado con Brillo de Llantas|45">🔵 Lavado + Brillo de Llantas — S/ 45</option>
+            <option value="Lavado a Vapor|70">♨️ Lavado a Vapor — S/ 70</option>
+            <option value="Pulido y Encerado|90">🌟 Pulido y Encerado — S/ 90</option>
+            <option value="Detailing Premium|120">💎 Detailing Premium — S/ 120</option>
+          </select>
+
+          <label>Fecha</label>
+          <input type="date" id="fecha" />
+
+          <label>Hora</label>
+          <select id="hora">
+            <option value="">Selecciona...</option>
+            <option>08:00 am</option>
+            <option>09:00 am</option>
+            <option>10:00 am</option>
+            <option>11:00 am</option>
+            <option>02:00 pm</option>
+            <option>03:00 pm</option>
+            <option>04:00 pm</option>
+            <option>05:00 pm</option>
+          </select>
+
+          <button class="btn-reservar" onclick="confirmarReserva()">
+            <span>📲 Reservar por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <h3>¡Todo listo!</h3>
+      <p id="modal-msg"></p>
+      <button onclick="abrirWhatsApp()">Enviar por WhatsApp 📲</button>
+      <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 AquaShine · Lima, Perú · Hecho con 💧</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
